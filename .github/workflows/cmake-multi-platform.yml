@@ -53,11 +53,11 @@ jobs:
       with:
         go-version: "^1.22.0"
 
-    - name: Install depends of go-musicfox
-      if: runner.os == 'Linux'
-      shell: bash
-      run: |
-        sudo apt-get install libflac-dev libasound2-dev dbus libdbus-1-dev
+    # - name: Install depends of go-musicfox
+    #   if: runner.os == 'Linux'
+    #   shell: bash
+    #   run: |
+    #     sudo apt-get install libflac-dev libasound2-dev dbus libdbus-1-dev
     
     - name: Install Qt for Linux
       # You may pin to the exact commit or the version.
@@ -110,6 +110,7 @@ jobs:
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        -DSKIP_BUILD_MUSICFOX=YES
         -S ${{ github.workspace }}
         
     - name: Configure CMake
@@ -122,6 +123,7 @@ jobs:
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        -DSKIP_BUILD_MUSICFOX=YES
         -S ${{ github.workspace }}
 
     - name: Configure CMake
@@ -134,6 +136,7 @@ jobs:
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        -DSKIP_BUILD_MUSICFOX=YES
         -S ${{ github.workspace }}
 
     - name: Build
@@ -181,28 +184,28 @@ jobs:
         path: "${{ github.workspace }}/build/"
         pattern: lyric-for-musicfox*
         
-    - name: Upload Patched go-musicfox-linux
-      uses: actions/upload-artifact@v4.6.2
-      if: runner.os == 'Linux'
-      with:
-        # Artifact name
-        name: patched-go-musicfox-linux-${{ matrix.c_compiler }}
-        # A file, directory or wildcard pattern that describes what to upload
-        path: "${{ github.workspace }}/build/go-musicfox/bin/musicfox" 
+    # - name: Upload Patched go-musicfox-linux
+    #   uses: actions/upload-artifact@v4.6.2
+    #   if: runner.os == 'Linux'
+    #   with:
+    #     # Artifact name
+    #     name: patched-go-musicfox-linux-${{ matrix.c_compiler }}
+    #     # A file, directory or wildcard pattern that describes what to upload
+    #     path: "${{ github.workspace }}/build/go-musicfox/bin/musicfox" 
         
-    - name: Upload Patched go-musicfox-windows
-      uses: actions/upload-artifact@v4.6.2
-      if: runner.os == 'Windows'
-      with:
-        # Artifact name
-        name: patched-go-musicfox-win
-        # A file, directory or wildcard pattern that describes what to upload
-        path: "${{ github.workspace }}/build/go-musicfox/bin/*musicfox*" 
+    # - name: Upload Patched go-musicfox-windows
+    #   uses: actions/upload-artifact@v4.6.2
+    #   if: runner.os == 'Windows'
+    #   with:
+    #     # Artifact name
+    #     name: patched-go-musicfox-win
+    #     # A file, directory or wildcard pattern that describes what to upload
+    #     path: "${{ github.workspace }}/build/go-musicfox/bin/*musicfox*" 
         
-    - name: Download a Build Artifact
-      uses: actions/download-artifact@v4.1.8
-      with:
-        path: "${{ github.workspace }}/build/go-musicfox/bin/"
-        pattern: musicfox*
+    # - name: Download a Build Artifact
+    #   uses: actions/download-artifact@v4.1.8
+    #   with:
+    #     path: "${{ github.workspace }}/build/go-musicfox/bin/"
+    #     pattern: musicfox*
       
 
