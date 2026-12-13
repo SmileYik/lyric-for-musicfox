@@ -1,5 +1,7 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include <QPainter>
+#include <QPainterPath>
 #include <QFontMetrics>
 #include <QHostAddress>
 #include <qnamespace.h>
@@ -56,8 +58,9 @@ MainWindow::~MainWindow()
 void MainWindow::reloadSetting()
 {
     DEBUG("reload setting");
-    Setting setting;
+    setVisible(false);
 
+    Setting setting;
     int w = QString::fromStdString(setting.get(KEY_WIDTH, "800")).toInt();
     int h = QString::fromStdString(setting.get(KEY_HEIGHT, "80")).toInt();
 
@@ -90,6 +93,9 @@ void MainWindow::reloadSetting()
     {
         lyric->setOutlineWidth(QString::fromStdString(setting.get(KEY_FONT_OUTLINE_WIDTH)).toInt());
     }
+
+    backgroundColor = QColor(QString::fromStdString(setting.get(KEY_BACKGROUND_COLOR, "#00000000")));
+    backgroundRadius = QString::fromStdString(setting.get(KEY_BACKGROUND_RADIUS, "0")).toDouble();
 
     setWindowFlag(Qt::WindowStaysOnTopHint, setting.getBool(KEY_FLAGS_STAY_ON_TOP));
     setWindowFlag(Qt::FramelessWindowHint, setting.getBool(KEY_FRAME_LESS));
@@ -133,7 +139,7 @@ void MainWindow::reloadSetting()
     if (nullptr != server) {
         disconnect(server, SIGNAL(readyRead()), this, SLOT(receiveLyric()));
         server->close();
-        delete server;
+        server->deleteLater();
         server = nullptr;
     }
     server = new QUdpSocket(this);
@@ -141,7 +147,7 @@ void MainWindow::reloadSetting()
     {
         qInfo() << "已经有个实例正在运行了！";
         server->close();
-        delete server;
+        server->deleteLater();
         server = nullptr;
         this->application->exit(0);
         return;
@@ -262,4 +268,19 @@ void MainWindow::closeEvent(QCloseEvent* event)
         this->mprisLyricController = nullptr;
     }
     application->exit(0);
+}
+
+void MainWindow::paintEvent(QPaintEvent *event)
+{
+
+    QPainter painter(this);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+
+    if (backgroundColor.alpha() > 0)
+    {
+        QPainterPath path;
+        path.addRoundedRect(rect().adjusted(0, 0, 0, 0), backgroundRadius, backgroundRadius);
+        painter.setPen(Qt::NoPen);
+        painter.fillPath(path, backgroundColor);
+    }
 }

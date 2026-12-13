@@ -31,9 +31,7 @@ SettingWindow::~SettingWindow()
 
 void SettingWindow::previewLabel()
 {
-    QFont font = buildFondFromSetting();
-    ui->labelPreview->setFont(font);
-    ui->labelPreview->setStyleSheet(QString("color: %1").arg(setting.get(KEY_FONT_COLOR, "#000000").c_str()));
+    applySettingToForm();
 }
 
 QFont SettingWindow::buildFondFromSetting()
@@ -52,13 +50,17 @@ void SettingWindow::initialSetting()
     {
         setting.put(KEY_FONT_COLOR, "#000000");
     }
+    if (setting.get(KEY_BACKGROUND_COLOR) == "")
+    {
+        setting.put(KEY_BACKGROUND_COLOR, "#00000000");
+    }
     if (setting.get(KEY_FONT_FAMILY) == "")
     {
-        setting.put(KEY_FONT_FAMILY, ui->labelPreview->font().family().toStdString());
+        setting.put(KEY_FONT_FAMILY, ui->labelPreview->getFont().family().toStdString());
     }
     if (setting.get(KEY_FONT_SIZE) == "")
     {
-        setting.put(KEY_FONT_SIZE, QString("%1").arg(ui->labelPreview->font().pointSize()).toStdString());
+        setting.put(KEY_FONT_SIZE, QString("%1").arg(ui->labelPreview->getFont().pointSize()).toStdString());
     }
 #   ifdef LINUX
     if (!setting.has(KEY_ENABLE_MPRIS))
@@ -74,6 +76,8 @@ void SettingWindow::applySettingToForm()
     DEBUG(QString::fromStdString(setting.get(KEY_FONT_COLOR)));
     ui->labelColorPreview->setText(QString::fromStdString(setting.get(KEY_FONT_COLOR)));
     ui->labelColorPreview->setStyleSheet(QString("background-color: %1").arg(setting.get(KEY_FONT_COLOR).c_str()));
+    ui->labelBackgroundColorPreview->setText(QString::fromStdString(setting.get(KEY_BACKGROUND_COLOR)));
+    ui->labelBackgroundColorPreview->setStyleSheet(QString("background-color: %1").arg(setting.get(KEY_BACKGROUND_COLOR).c_str()));
     if (setting.has(KEY_FONT_OUTLINE_COLOR))
     {
         ui->labelOutlineColorPreview->setText(QString::fromStdString(setting.get(KEY_FONT_OUTLINE_COLOR)));
@@ -84,6 +88,7 @@ void SettingWindow::applySettingToForm()
 
     ui->fontComboBox->setCurrentFont(buildFondFromSetting());
     ui->lineEditSize->setText(QString::fromStdString(setting.get(KEY_FONT_SIZE)));
+    ui->checkBoxLockFontSize->setChecked(setting.getBool(KEY_FONT_SIZE_LOCK));
     ui->checkBoxBold->setChecked(setting.getBool(KEY_FONT_BOLD));
     ui->checkBoxItalic->setChecked(setting.getBool(KEY_FONT_ITALIC));
     ui->checkBoxFrameLess->setChecked(setting.getBool(KEY_FRAME_LESS));
@@ -100,6 +105,28 @@ void SettingWindow::applySettingToForm()
     {
         ui->lineEditOutlineWidth->setText(QString::fromStdString(setting.get(KEY_FONT_OUTLINE_WIDTH)));
     }
+    if (setting.has(KEY_BACKGROUND_RADIUS))
+    {
+        ui->lineEditBackgroundRadius->setText(QString::fromStdString(setting.get(KEY_BACKGROUND_RADIUS)));
+    }
+
+    ui->labelPreview->setFont(buildFondFromSetting());
+    ui->labelPreview->lockFontSize(setting.getBool(KEY_FONT_SIZE_LOCK));
+    ui->labelPreview->setColor(QString::fromStdString(setting.get(KEY_FONT_COLOR)));
+    ui->labelPreview->setSpeed(11);
+    ui->labelPreview->setMinimumSize(200, 100);
+    ui->labelPreview->setBaseSize(200, 100);
+    ui->labelPreview->setStyleSheet(QString("background-color: %1").arg(setting.get(KEY_BACKGROUND_COLOR).c_str()));
+    if (setting.has(KEY_FONT_OUTLINE_COLOR))
+    {
+        ui->labelPreview->setOutlineColor(QString::fromStdString(setting.get(KEY_FONT_OUTLINE_COLOR)));
+    }
+    if (setting.has(KEY_FONT_OUTLINE_WIDTH))
+    {
+        ui->labelPreview->setOutlineWidth(QString::fromStdString(setting.get(KEY_FONT_OUTLINE_WIDTH)).toInt());
+    }
+    ui->labelPreview->setText(ui->plainTextEditPreviewText->toPlainText());
+    ui->labelPreview->update();
 }
 
 void SettingWindow::on_pushButtonChooseColor_clicked()
@@ -118,12 +145,25 @@ void SettingWindow::on_pushButtonChooseOutlineColor_clicked()
     previewLabel();
 }
 
+void SettingWindow::on_pushButtonChooseBackgroundColor_clicked()
+{
+    QColor color = setting.has(KEY_BACKGROUND_COLOR) ? QColorDialog::getColor(QColor(QString::fromStdString(setting.get(KEY_BACKGROUND_COLOR))), this, QString(), QColorDialog::ColorDialogOption::ShowAlphaChannel) : QColor(Qt::transparent);
+    setting.put(KEY_BACKGROUND_COLOR, color.name(QColor::HexArgb).toStdString());
+    applySettingToForm();
+    previewLabel();
+}
+
 void SettingWindow::on_fontComboBox_currentFontChanged(const QFont &f)
 {
     setting.put(KEY_FONT_FAMILY, f.family().toStdString());
     previewLabel();
 }
 
+void SettingWindow::on_checkBoxLockFontSize_clicked(bool checked)
+{
+    setting.putBool(KEY_FONT_SIZE_LOCK, checked);
+    previewLabel();
+}
 
 void SettingWindow::on_checkBoxBold_clicked(bool checked)
 {
@@ -166,6 +206,7 @@ void SettingWindow::on_lineEditSize_editingFinished()
 
 void SettingWindow::previewLabelText()
 {
+    applySettingToForm();
     ui->labelPreview->setText(ui->plainTextEditPreviewText->toPlainText());
 }
 
@@ -218,14 +259,23 @@ void SettingWindow::closeEvent(QCloseEvent* event)
 void SettingWindow::on_lineEditOutlineWidth_textChanged(const QString &arg1)
 {
     setting.put(KEY_FONT_OUTLINE_WIDTH, arg1.toStdString());
+    applySettingToForm();
+}
+
+void SettingWindow::on_lineEditBackgroundRadius_textChanged(const QString &arg1)
+{
+    setting.put(KEY_BACKGROUND_RADIUS, arg1.toStdString());
+    applySettingToForm();
 }
 
 void SettingWindow::on_lineEditAutoTick_textChanged(const QString &arg1)
 {
     setting.put(KEY_LYRIC_AUTO_TICK, arg1.toStdString());
+    applySettingToForm();
 }
 
 void SettingWindow::on_lineEditPort_textChanged(const QString &arg1)
 {
     setting.put(KEY_RECEIVE_PORT, arg1.toStdString());
+    applySettingToForm();
 }

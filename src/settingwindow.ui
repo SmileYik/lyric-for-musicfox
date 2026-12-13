@@ -15,6 +15,36 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout_2">
+    <item row="3" column="0" colspan="2">
+     <widget class="QCheckBox" name="checkBoxStayOnTop">
+      <property name="toolTip">
+       <string>设定窗口是否置顶，仅发送信号至正在运行中的歌词窗口，不保存配置信息到本地中</string>
+      </property>
+      <property name="text">
+       <string>Stay On Top</string>
+      </property>
+     </widget>
+    </item>
+    <item row="3" column="2" colspan="2">
+     <widget class="QCheckBox" name="checkBoxFrameLess">
+      <property name="toolTip">
+       <string>设定窗口是否拥有边框，仅发送信号至正在运行中的歌词窗口，不保存配置信息到本地中</string>
+      </property>
+      <property name="text">
+       <string>Frame Less</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="1" colspan="2">
+     <widget class="QLineEdit" name="lineEditAutoTick">
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;默认使用Pathed的Musicfox这一模式下，依赖于Musicfox多次发送同一句歌词时激发歌词tick方法，使得歌词能够滚动；而 Mpris 模式下内部知道当前歌词到下一句歌词之间的间隔时间，并且同一句歌词只发送一次，此时就需要依赖Auto Tick方法让歌词滚动起来，代表隔多少&lt;span style=&quot; font-weight:700;&quot;&gt;毫秒&lt;/span&gt;激发tick方法一次。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+    </item>
     <item row="0" column="0" colspan="4">
      <widget class="QWidget" name="widget_3" native="true">
       <layout class="QGridLayout" name="gridLayout">
@@ -25,8 +55,22 @@
          </property>
         </widget>
        </item>
-       <item row="0" column="1" colspan="3">
+       <item row="0" column="1" colspan="2">
         <widget class="QFontComboBox" name="fontComboBox"/>
+       </item>
+       <item row="0" column="3" colspan="2">
+        <widget class="QCheckBox" name="checkBoxItalic">
+         <property name="text">
+          <string>Italic</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="5">
+        <widget class="QCheckBox" name="checkBoxBold">
+         <property name="text">
+          <string>Bold</string>
+         </property>
+        </widget>
        </item>
        <item row="1" column="0">
         <widget class="QLabel" name="labelSize">
@@ -35,24 +79,20 @@
          </property>
         </widget>
        </item>
-       <item row="1" column="1">
+       <item row="1" column="1" colspan="2">
         <widget class="QLineEdit" name="lineEditSize">
          <property name="text">
           <string>16</string>
          </property>
         </widget>
        </item>
-       <item row="1" column="2">
-        <widget class="QCheckBox" name="checkBoxBold">
-         <property name="text">
-          <string>Bold</string>
+       <item row="1" column="3" colspan="3">
+        <widget class="QCheckBox" name="checkBoxLockFontSize">
+         <property name="toolTip">
+          <string>锁定字体大小, 不根据窗口大小调整</string>
          </property>
-        </widget>
-       </item>
-       <item row="1" column="3">
-        <widget class="QCheckBox" name="checkBoxItalic">
          <property name="text">
-          <string>Italic</string>
+          <string>Lock Font Size</string>
          </property>
         </widget>
        </item>
@@ -73,7 +113,7 @@
          </property>
         </widget>
        </item>
-       <item row="2" column="2" colspan="2">
+       <item row="2" column="3" colspan="3">
         <widget class="QPushButton" name="pushButtonChooseColor">
          <property name="text">
           <string>Choose Color</string>
@@ -97,7 +137,7 @@
          </property>
         </widget>
        </item>
-       <item row="3" column="2" colspan="2">
+       <item row="3" column="3" colspan="3">
         <widget class="QPushButton" name="pushButtonChooseOutlineColor">
          <property name="text">
           <string>Choose Color</string>
@@ -105,14 +145,58 @@
         </widget>
        </item>
        <item row="4" column="0">
+        <widget class="QLabel" name="labelColor_4">
+         <property name="toolTip">
+          <string>Background Color</string>
+         </property>
+         <property name="text">
+          <string>BG Color</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLabel" name="labelBackgroundColorPreview">
+         <property name="text">
+          <string>#000000</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="3" colspan="3">
+        <widget class="QPushButton" name="pushButtonChooseBackgroundColor">
+         <property name="text">
+          <string>Choose Color</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
         <widget class="QLabel" name="labelOutlineWidth">
          <property name="text">
           <string>Outline Width</string>
          </property>
         </widget>
        </item>
-       <item row="4" column="1" colspan="3">
+       <item row="5" column="1">
         <widget class="QLineEdit" name="lineEditOutlineWidth">
+         <property name="toolTip">
+          <string>边框的宽度，单位为像素</string>
+         </property>
+         <property name="text">
+          <string>0</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="2" colspan="2">
+        <widget class="QLabel" name="labelOutlineWidth_4">
+         <property name="text">
+          <string>BG Radius</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="4" colspan="2">
+        <widget class="QLineEdit" name="lineEditBackgroundRadius">
          <property name="toolTip">
           <string>边框的宽度，单位为像素</string>
          </property>
@@ -124,20 +208,11 @@
       </layout>
      </widget>
     </item>
-    <item row="1" column="0">
-     <widget class="QLabel" name="labelOutlineWidth_2">
-      <property name="text">
-       <string>Auto Tick</string>
-      </property>
-     </widget>
-    </item>
-    <item row="1" column="1" colspan="3">
-     <widget class="QLineEdit" name="lineEditAutoTick">
-      <property name="toolTip">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;默认使用Pathed的Musicfox这一模式下，依赖于Musicfox多次发送同一句歌词时激发歌词tick方法，使得歌词能够滚动；而 Mpris 模式下内部知道当前歌词到下一句歌词之间的间隔时间，并且同一句歌词只发送一次，此时就需要依赖Auto Tick方法让歌词滚动起来，代表隔多少&lt;span style=&quot; font-weight:700;&quot;&gt;毫秒&lt;/span&gt;激发tick方法一次。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-      </property>
-      <property name="text">
-       <string>0</string>
+    <item row="6" column="0" colspan="4">
+     <widget class="QPlainTextEdit" name="plainTextEditPreviewText">
+      <property name="plainText">
+       <string>TextLabel
+文本标签</string>
       </property>
      </widget>
     </item>
@@ -145,66 +220,6 @@
      <widget class="QLabel" name="labelOutlineWidth_3">
       <property name="text">
        <string>Port</string>
-      </property>
-     </widget>
-    </item>
-    <item row="2" column="1" colspan="3">
-     <widget class="QLineEdit" name="lineEditPort">
-      <property name="toolTip">
-       <string>接收歌词和指令信息的端口号</string>
-      </property>
-      <property name="text">
-       <string>16501</string>
-      </property>
-     </widget>
-    </item>
-    <item row="3" column="0">
-     <widget class="QCheckBox" name="checkBoxStayOnTop">
-      <property name="toolTip">
-       <string>设定窗口是否置顶，仅发送信号至正在运行中的歌词窗口，不保存配置信息到本地中</string>
-      </property>
-      <property name="text">
-       <string>Stay On Top</string>
-      </property>
-     </widget>
-    </item>
-    <item row="3" column="1" colspan="2">
-     <widget class="QCheckBox" name="checkBoxFrameLess">
-      <property name="toolTip">
-       <string>设定窗口是否拥有边框，仅发送信号至正在运行中的歌词窗口，不保存配置信息到本地中</string>
-      </property>
-      <property name="text">
-       <string>Frame Less</string>
-      </property>
-     </widget>
-    </item>
-    <item row="3" column="3">
-     <widget class="QCheckBox" name="checkBoxEnableMpris">
-      <property name="toolTip">
-       <string>启用 Mpris 支持并启用新的歌词控制模式, 启用该项及禁用该项需要重新启动程序</string>
-      </property>
-      <property name="text">
-       <string>Enable Mpris</string>
-      </property>
-     </widget>
-    </item>
-    <item row="4" column="2" colspan="2">
-     <widget class="QPushButton" name="pushButtonApply">
-      <property name="toolTip">
-       <string>应用配置至配置文件并且启动歌词窗口</string>
-      </property>
-      <property name="text">
-       <string>Apply And Start</string>
-      </property>
-     </widget>
-    </item>
-    <item row="5" column="0" colspan="2">
-     <widget class="QPushButton" name="pushButtonReload">
-      <property name="toolTip">
-       <string>保存配置文件，发送重载信号至正在运行中的歌词窗口中</string>
-      </property>
-      <property name="text">
-       <string>Save And Reload</string>
       </property>
      </widget>
     </item>
@@ -218,17 +233,25 @@
       </property>
      </widget>
     </item>
-    <item row="6" column="0" colspan="4">
-     <widget class="QPlainTextEdit" name="plainTextEditPreviewText">
-      <property name="plainText">
-       <string>TextLabel
-文本标签</string>
+    <item row="2" column="1" colspan="2">
+     <widget class="QLineEdit" name="lineEditPort">
+      <property name="toolTip">
+       <string>接收歌词和指令信息的端口号</string>
+      </property>
+      <property name="text">
+       <string>16501</string>
       </property>
      </widget>
     </item>
-    <item row="7" column="0" colspan="4">
-     <widget class="QLabel" name="labelPreview">
-      <property name="text">
+    <item row="7" column="0" colspan="2">
+     <widget class="LyricWidget" name="labelPreview" native="true">
+      <property name="minimumSize">
+       <size>
+        <width>100</width>
+        <height>100</height>
+       </size>
+      </property>
+      <property name="text" stdset="0">
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;TextLabel&lt;/p&gt;&lt;p&gt;文本标签&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
@@ -243,9 +266,53 @@
       </property>
      </widget>
     </item>
+    <item row="4" column="2" colspan="2">
+     <widget class="QPushButton" name="pushButtonApply">
+      <property name="toolTip">
+       <string>应用配置至配置文件并且启动歌词窗口</string>
+      </property>
+      <property name="text">
+       <string>Apply And Start</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="3">
+     <widget class="QCheckBox" name="checkBoxEnableMpris">
+      <property name="toolTip">
+       <string>启用 Mpris 支持并启用新的歌词控制模式, 启用该项及禁用该项需要重新启动程序</string>
+      </property>
+      <property name="text">
+       <string>MPRIS</string>
+      </property>
+     </widget>
+    </item>
+    <item row="5" column="0" colspan="2">
+     <widget class="QPushButton" name="pushButtonReload">
+      <property name="toolTip">
+       <string>保存配置文件，发送重载信号至正在运行中的歌词窗口中</string>
+      </property>
+      <property name="text">
+       <string>Save And Reload</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="0">
+     <widget class="QLabel" name="labelOutlineWidth_2">
+      <property name="text">
+       <string>Auto Tick</string>
+      </property>
+     </widget>
+    </item>
    </layout>
   </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>LyricWidget</class>
+   <extends>QWidget</extends>
+   <header>lyricwidget.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

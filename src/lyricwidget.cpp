@@ -144,6 +144,11 @@ void LyricWidget::pauseAutoTick(bool flag)
     }
 }
 
+void LyricWidget::lockFontSize(bool flag)
+{
+    this->fontSizeLock = flag;
+}
+
 void LyricWidget::doTick()
 {
     if (!needScroll)
@@ -257,6 +262,10 @@ void LyricWidget::drawText(QPainter& painter, const QRect& rect, const QFont& fo
 
 void LyricWidget::resizeEvent(QResizeEvent *event)
 {
+    if (this->fontSizeLock)
+    {
+        return;
+    }
     int size = (event->size().height() / 2.5);
     font.setPixelSize(size);
 }

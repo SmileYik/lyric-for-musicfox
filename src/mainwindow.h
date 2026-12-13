@@ -21,6 +21,8 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QApplication* app, QWidget *parent = nullptr);
     ~MainWindow();
+    
+    void paintEvent(QPaintEvent* event) override;
 
 private:
     QUdpSocket* server = nullptr;
@@ -31,6 +33,8 @@ private:
     QFont defaultFont;
     qint64 index;
     LyricNetworkController* mprisLyricController = nullptr;
+    QColor backgroundColor = QColor(Qt::transparent);
+    double backgroundRadius = 0;
 
 #   ifndef LINUX
     bool stayOnTop = false;

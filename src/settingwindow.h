@@ -22,7 +22,11 @@ private slots:
 
     void on_pushButtonChooseOutlineColor_clicked();
 
+    void on_pushButtonChooseBackgroundColor_clicked();
+
     void on_fontComboBox_currentFontChanged(const QFont &f);
+
+    void on_checkBoxLockFontSize_clicked(bool checked);
 
     void on_checkBoxBold_clicked(bool checked);
 
@@ -47,6 +51,8 @@ private slots:
     void previewLabelText();
 
     void on_lineEditOutlineWidth_textChanged(const QString &arg1);
+
+    void on_lineEditBackgroundRadius_textChanged(const QString &arg1);
 
     void on_lineEditAutoTick_textChanged(const QString &arg1);
 

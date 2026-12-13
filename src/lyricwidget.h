@@ -23,6 +23,7 @@ public:
     void setFont(const QFont &newFont);
     void enableAutoTick(int64_t period);
     void pauseAutoTick(bool flag);
+    void lockFontSize(bool flag);
 
 private:
     void drawText(QPainter& painter, const QRect& rect, const QFont& font, const QString& text, const QColor& fontColor, const QColor& outlineColor = QColor(Qt::transparent));
@@ -37,6 +38,7 @@ private:
     double speed;
     QString originText;
     QFont font;
+    bool fontSizeLock = false;
     QColor color;
     QColor outlineColor = QColor(Qt::transparent);
     int outlineWidth = 0;
