@@ -104,16 +104,16 @@ void SettingWindow::applySettingToForm()
 
 void SettingWindow::on_pushButtonChooseColor_clicked()
 {
-    QColor color = QColorDialog::getColor(QColor(QString::fromStdString(setting.get(KEY_FONT_COLOR))), this);
-    setting.put(KEY_FONT_COLOR, color.name().toStdString());
+    QColor color = QColorDialog::getColor(QColor(QString::fromStdString(setting.get(KEY_FONT_COLOR))), this, QString(), QColorDialog::ColorDialogOption::ShowAlphaChannel);
+    setting.put(KEY_FONT_COLOR, color.name(QColor::HexArgb).toStdString());
     applySettingToForm();
     previewLabel();
 }
 
 void SettingWindow::on_pushButtonChooseOutlineColor_clicked()
 {
-    QColor color = setting.has(KEY_FONT_OUTLINE_COLOR) ? QColorDialog::getColor(QColor(QString::fromStdString(setting.get(KEY_FONT_OUTLINE_COLOR))), this) : QColor(Qt::transparent);
-    setting.put(KEY_FONT_OUTLINE_COLOR, color.name().toStdString());
+    QColor color = setting.has(KEY_FONT_OUTLINE_COLOR) ? QColorDialog::getColor(QColor(QString::fromStdString(setting.get(KEY_FONT_OUTLINE_COLOR))), this, QString(), QColorDialog::ColorDialogOption::ShowAlphaChannel) : QColor(Qt::transparent);
+    setting.put(KEY_FONT_OUTLINE_COLOR, color.name(QColor::HexArgb).toStdString());
     applySettingToForm();
     previewLabel();
 }
