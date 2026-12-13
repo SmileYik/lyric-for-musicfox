@@ -4,6 +4,7 @@
 #include "debug.h"
 #include <QThread>
 #include <QPainterPath>
+#include <algorithm>
 
 LyricWidget::LyricWidget(QWidget *parent)
     : QWidget(parent)
@@ -23,54 +24,77 @@ LyricWidget::~LyricWidget()
 
 void LyricWidget::setText(const QString &text, int64_t pmills)
 {
-    this->originText = QString(text);
-    this->offset = 0;
+    originText = text;
+    offset = 0;
     front = true;
+    DEBUG("Set Origin Lyric Text: " << text);
 
-    // clean space
-    QString tempText = "";
-    int textlen = text.length();
-    for (int i = 0; i < textlen; ++i)
+    // Clean spaces and spaces around newlines.
+    QString tempText;
+    tempText.reserve(text.size());
+    bool pendingSpace = false;
+    for (const QChar ch : text)
     {
-        if (i == 0)
+        if (ch == QLatin1Char(' '))
         {
-            tempText.append(text[i]);
+            if (!tempText.isEmpty() &&
+                !tempText.endsWith(QLatin1Char('\n')) &&
+                !tempText.endsWith(QLatin1Char('\r')))
+            {
+                pendingSpace = true;
+            }
+
             continue;
         }
-        if (text[i] == text[i - 1] && text[i] == ' ') continue;
-        tempText.append(text[i]);
-    }
-    if (!tempText.isEmpty())
-    {
-        if (tempText[0] == ' ') tempText = tempText.remove(0, 1);
-        if (tempText[tempText.length() - 1] == ' ') tempText = tempText.remove(tempText.length() - 1, 1);
+
+        if (ch == QLatin1Char('\n') || ch == QLatin1Char('\r'))
+        {
+            pendingSpace = false;
+            tempText.append(ch);
+            continue;
+        }
+
+        if (pendingSpace)
+        {
+            tempText.append(QLatin1Char(' '));
+            pendingSpace = false;
+        }
+
+        tempText.append(ch);
     }
     DEBUG("Set Lyric Text: " << tempText);
 
-    // 对齐文本
-    QFontMetrics fm(font);
-    QStringList lines = tempText.split("\n");
+    // Align text.
+    const QFontMetrics fm(font);
+    const QStringList lines = tempText.split(QLatin1Char('\n'));
     int maxLength = 0;
-    for (auto begin = lines.begin(),
-              end   = lines.end(); begin != end; ++begin)
+    for (const QString &line : lines)
     {
-        maxLength = std::max(maxLength, fm.horizontalAdvance(*begin));
+        maxLength = std::max(maxLength, fm.horizontalAdvance(line));
     }
-    DEBUG("Max Line Width: " << maxLength);
 
     maxWidth = maxLength;
-    needScroll = maxWidth > width();
-    originText = lines.isEmpty() ? "" : lines.join("\n");
-    speed = maxWidth * 1.0 / width() * 16;
+    originText = lines.isEmpty() ? "" : lines.join(QLatin1Char('\n'));
+    const int widgetWidth = width();
+    needScroll = maxWidth > widgetWidth;
+    speed = maxWidth * 1.0 / widgetWidth * 16;
     offset = -speed;
 
     if (pmills != -1 && this->autoTickTimer)
     {
-        speed = (maxWidth - width() - offset) / (pmills / 1000.0);
+        const double dis = maxWidth - widgetWidth - 4 * offset;
+        const double targetTime = std::max(pmills * 0.8 / 1000.0, 1000.0);
+        speed = dis / targetTime;
         offset = -speed;
     }
 
-    DEBUG("Width" << width() << "Need Scroll: " << needScroll);
+    DEBUG(
+        "Width " << widgetWidth
+        << " Need Scroll: " << needScroll
+        << " Speed: " << speed
+        << " Offset: " << offset
+    );
+
     DEBUG(originText);
     update();
 }
@@ -122,7 +146,6 @@ void LyricWidget::pauseAutoTick(bool flag)
 
 void LyricWidget::doTick()
 {
-    update();
     if (!needScroll)
     {
         return;
@@ -139,7 +162,12 @@ void LyricWidget::doTick()
             front = true;
         }
     }
-    offset = offset + (front ? speed : -speed) * (this->autoTickTimer ? (this->autoTickTimer->interval() + 2) : 1);
+    const auto distance = (front ? speed : -speed) * (this->autoTickTimer ? this->autoTickTimer->interval() : 1);
+    if (distance != 0)
+    {
+        offset = offset + distance;
+        update();
+    }
 }
 
 void LyricWidget::tick()

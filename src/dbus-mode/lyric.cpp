@@ -92,7 +92,7 @@ const std::string* Lyric::get_lyric(int64_t timestamp) const
 const Lyric::LyricInfo Lyric::get_lyric_info(int64_t timestamp) const
 {
     LyricInfo info;
-    auto pos = timestamp_map.lower_bound(timestamp);
+    auto pos = timestamp_map.upper_bound(timestamp);
     if (pos != timestamp_map.begin())
     {
         --pos;

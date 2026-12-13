@@ -115,7 +115,7 @@ void MainWindow::reloadSetting()
     {
         if (nullptr == this->mprisLyricController)
         {
-            this->mprisLyricController = new LyricNetworkController(QHostAddress::LocalHost, port, 30, 6000);
+            this->mprisLyricController = new LyricNetworkController(QHostAddress::LocalHost, port, 5, 1000);
             this->lyric->enableAutoTick(autoTick > 0 ? autoTick : 10);
         }
     }
@@ -224,6 +224,8 @@ void MainWindow::receiveLyric()
     server->readDatagram(buffer.data(), buffer.size());
     QString incoming = QString::fromStdString(buffer.toStdString());
 
+    DEBUG("UDP Command: " << incoming);
+
     // handle command
     if (incoming.startsWith("LYRIC_CONFIG"))
     {
@@ -235,7 +237,7 @@ void MainWindow::receiveLyric()
     {
         QStringList list = incoming.split(" ");
         int timeToNextLine = list[1].toInt();
-        QString line = incoming.remove(0, 6 + list[1].size());
+        QString line = incoming.remove(0, 7 + list[1].size());
         this->lyric->setText(line, timeToNextLine);
         return;
     }

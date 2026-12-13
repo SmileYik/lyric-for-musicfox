@@ -63,7 +63,7 @@ void PlaybackStatusListener::apply(DBusMessageIter* iter)
     char* status = nullptr;
     dbus_message_iter_get_basic(iter, &status);
     PlaybackStatus s = None;
-    if (0 == strcmp(status, "Paused"))
+    if (0 == strcmp(status, "Paused") || 0 == strcmp(status, "Stopped"))
     {
         s = Paused;
     }
