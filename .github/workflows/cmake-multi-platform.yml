@@ -44,14 +44,16 @@ jobs:
             c_compiler: clang
           - os: ubuntu-latest
             c_compiler: cl
+          - os: windows-latest
+            c_compiler: cl
 
     steps:
     - uses: actions/checkout@v4
 
-    - name: Setup go...
-      uses: actions/setup-go@v5.0.2
-      with:
-        go-version: "^1.22.0"
+    # - name: Setup go...
+    #   uses: actions/setup-go@v5.0.2
+    #   with:
+    #     go-version: "^1.22.0"
 
     # - name: Install depends of go-musicfox
     #   if: runner.os == 'Linux'
@@ -72,7 +74,7 @@ jobs:
       if: runner.os == 'Linux'
       with:
         # Version of Qt to install
-        version: 5.15.2
+        version: 6.8.3
         
     - name: Install Qt Static for Windows MinGW
       if: ${{ (runner.os == 'Windows') && (matrix.c_compiler == 'gcc') }}
