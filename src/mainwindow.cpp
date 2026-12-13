@@ -81,6 +81,7 @@ void MainWindow::reloadSetting()
     // setGeometry(0, 0, width(), QFontMetrics(font).height() * 2 + 10);
     defaultFont = QFont(font);
 
+    lyric->lockFontSize(setting.getBool(KEY_FONT_SIZE_LOCK));
     lyric->setFont(defaultFont);
     lyric->setColor(QString::fromStdString(setting.get(KEY_FONT_COLOR)));
     lyric->setSpeed(11);
